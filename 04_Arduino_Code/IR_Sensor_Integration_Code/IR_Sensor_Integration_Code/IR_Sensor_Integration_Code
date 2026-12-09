@@ -1,0 +1,20 @@
+from gpiozero import DigitalInputDevice
+import time
+# The input pin to which the sensor is connected, with pull-up enabled.
+sensor = DigitalInputDevice(24, pull_up=True)
+# Pause between the output of the result is defined (in seconds)
+delayTime = 0.5
+print("Sensor test [press CTRL+C to end the test]")
+# Main loop of the program
+try:
+ while True:
+ if sensor.value:
+ print("LineTracker is above the line")
+ else:
+ print("LineTracker is out of a line")
+ print("---------------------------------------")
+ # Reset + Delay
+ time.sleep(delayTime)
+# Clean up after the program has finished
+except KeyboardInterrupt:
+ print("Test ended by user")
